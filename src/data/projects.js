@@ -43,11 +43,11 @@ export const projects = [
   },
   {
     date: "2026",
-    title: "JBL",
+    title: "SZO",
     description: "피네스와 T-스핀, 경쟁적인 타이밍을 담은 모던 블록 스태커",
     tone: "blue",
-    image: "/jbl-preview.png",
-    href: "https://jbl.umjo.me/",
+    image: "/szo-preview.png",
+    href: "https://szo.umjo.me/",
   },
   {
     date: "2026",
@@ -62,8 +62,8 @@ export const projects = [
     title: "HSK Quiz Maker",
     description: "HSK 1–4급의 1,200개 단어를 퀴즈로 학습하는 앱",
     tone: "green",
-    image: "/hskq-preview.png",
-    href: "https://hskq.umjo.me/",
+    image: "/hsk-preview.png",
+    href: "https://hsk.umjo.me/",
   },
   {
     date: "2026",
