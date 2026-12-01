@@ -95,7 +95,7 @@ export default function Watching() {
   return (
     <>
       <div className="mb-12">
-        <h1 className="font-serif text-[1.75rem] font-bold mb-3">매체</h1>
+        <h1 className="site-title mb-3">매체</h1>
         <p className="max-w-[55ch] text-fg-dim">
           읽고 본 것들을 잊지 않기 위해 기록합니다.
         </p>
@@ -110,7 +110,7 @@ export default function Watching() {
 
           return (
             <section key={record.year}>
-              <h2 className="font-serif text-[1.25rem] font-bold">
+              <h2 className="site-h2">
                 {record.year}
               </h2>
               <YearSummary record={record} />

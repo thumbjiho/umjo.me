@@ -11,18 +11,20 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-16 pt-8 border-t border-rule flex gap-5 flex-wrap">
+    <footer className="mt-16 pt-6 border-t border-rule">
+      <div className="flex gap-1 flex-wrap -ml-4">
       {footerLinks.map(({ href, label }) => (
         <a
           key={label}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[0.85rem] text-fg-dim no-underline transition-colors duration-200 hover:text-fg"
+          className="sd-btn is-ghost is-s no-underline"
         >
           {label}
         </a>
       ))}
+      </div>
     </footer>
   );
 }

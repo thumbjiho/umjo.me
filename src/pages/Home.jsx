@@ -12,7 +12,7 @@ const writingItems = [
 
 export default function Home() {
   const theoriLink = (
-    <a href="https://theori.io/ko" target="_blank" rel="noopener noreferrer" className="text-fg underline decoration-rule underline-offset-[3px] transition-colors duration-200 hover:decoration-fg">
+    <a href="https://theori.io/ko" target="_blank" rel="noopener noreferrer" className="sd-link">
       티오리
     </a>
   );
@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <>
       <div className="mb-16">
-        <h1 className="font-serif text-[2rem] font-bold leading-[1.35] mb-5 tracking-tight max-sm:text-[1.6rem]">
+        <h1 className="site-title mb-5">
           안녕하세요, 엄지호입니다.
         </h1>
         <p className="text-base text-fg-dim max-w-[52ch]">

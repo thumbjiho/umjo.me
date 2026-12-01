@@ -52,7 +52,7 @@ export default function Gears() {
   return (
     <>
       <div className="mb-12">
-        <h1 className="font-serif text-[1.75rem] font-bold mb-3">장비</h1>
+        <h1 className="site-title mb-3">장비</h1>
         <p className="text-fg-dim max-w-[55ch]">
           일과 취미에 사용하는 장비와 도구를 기록합니다.
         </p>
@@ -61,7 +61,7 @@ export default function Gears() {
       <div className="space-y-12">
         {gearSections.map((section) => (
           <section key={section.title}>
-            <h2 className="pb-3 mb-6 font-serif text-[1.25rem] font-bold border-b border-rule">
+            <h2 className="pb-3 mb-6 site-h2 border-b border-rule">
               {section.title}
             </h2>
             <div className="grid grid-cols-2 gap-x-10 gap-y-8 max-sm:grid-cols-1">

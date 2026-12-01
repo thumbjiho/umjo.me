@@ -8,5 +8,5 @@ const writingItems = [
 ];
 
 export default function Writing() {
-  return <><h1 className="font-serif text-[1.75rem] font-bold mb-8">블로그</h1><ItemList items={writingItems} /></>;
+  return <><h1 className="site-title mb-8">블로그</h1><ItemList items={writingItems} /></>;
 }

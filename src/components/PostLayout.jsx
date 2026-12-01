@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
+import { Icon } from "sourdonut/react";
 
 export default function PostLayout({ title, date, children }) {
   return (
     <article>
       <header className="mb-10">
-        <h1 className="font-serif text-[1.75rem] font-bold mb-2 leading-[1.3]">
+        <h1 className="site-title mb-3">
           {title}
         </h1>
-        <time className="text-[0.85rem] text-fg-dim">{date}</time>
+        <time className="text-[length:var(--text-2)] text-fg-faint tabular-nums">{date}</time>
       </header>
 
       <div className="blog-content">
@@ -16,9 +17,10 @@ export default function PostLayout({ title, date, children }) {
 
       <Link
         to="/writing"
-        className="inline-block mt-12 text-[0.9rem] text-fg-dim no-underline transition-colors duration-200 hover:text-fg"
+        className="sd-btn is-ghost is-s mt-12 -ml-4 no-underline"
       >
-        ← 블로그
+        <Icon name="back" />
+        블로그
       </Link>
     </article>
   );

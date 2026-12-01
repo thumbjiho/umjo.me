@@ -6,8 +6,8 @@ const tones = {
 
 function PlaceholderPreview({ tone }) {
   return (
-    <div className={`aspect-[16/10] overflow-hidden rounded-md p-5 ${tones[tone]}`}>
-      <div className="h-full overflow-hidden rounded-md border border-black/10 bg-white/80 shadow-sm dark:border-white/10 dark:bg-[#1b1b1b]/90">
+    <div className={`aspect-[16/10] overflow-hidden rounded-[var(--r-m)] p-5 ${tones[tone]}`}>
+      <div className="h-full overflow-hidden rounded-[var(--r-m)] border border-black/10 bg-white/80 shadow-sm dark:border-white/10 dark:bg-[#1b1b1b]/90">
         <div className="flex items-center gap-1.5 border-b border-black/10 px-3 py-2 dark:border-white/10">
           <span className="size-1.5 rounded-full bg-black/20 dark:bg-white/20" />
           <span className="size-1.5 rounded-full bg-black/20 dark:bg-white/20" />
@@ -31,7 +31,7 @@ function MahjongPreview() {
   const tiles = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
   return (
-    <div className="flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-md border border-stone-200 bg-stone-50 px-4 shadow-sm">
+    <div className="flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-[var(--r-m)] border border-stone-200 bg-stone-50 px-4 shadow-sm">
       <p className="mb-5 text-[0.72rem] font-semibold text-stone-700">대기패 계산기</p>
       <div className="flex gap-1">
         {tiles.map((tile, index) => (
@@ -57,7 +57,7 @@ function MahjongPreview() {
 function ProjectPreview({ project }) {
   if (project.image) {
     return (
-      <div className="aspect-[16/10] overflow-hidden rounded-md border border-rule bg-black shadow-sm">
+      <div className="aspect-[16/10] overflow-hidden rounded-[var(--r-m)] border border-rule bg-black shadow-sm">
         <img
           src={project.image}
           alt={`${project.title} 미리보기`}

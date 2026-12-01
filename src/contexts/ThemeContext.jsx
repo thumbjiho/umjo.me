@@ -3,11 +3,8 @@ import { createContext, useContext, useState, useEffect, useRef } from "react";
 const ThemeContext = createContext();
 
 function getInitialTheme() {
-  const stored = localStorage.getItem("theme");
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  // SourDonut 은 어두운 테마가 기본이다. 고른 적이 있으면 그것을 따른다
+  return localStorage.getItem("theme") || "dark";
 }
 
 export function ThemeProvider({ children }) {
@@ -16,11 +13,10 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+    // SourDonut 토큰은 data-theme="light" 로 밝은 값이 된다. Tailwind 의 dark: 는 .dark 클래스를 본다
+    root.classList.toggle("dark", theme === "dark");
+    if (theme === "light") root.dataset.theme = "light";
+    else delete root.dataset.theme;
     localStorage.setItem("theme", theme);
   }, [theme]);
 

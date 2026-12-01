@@ -1,7 +1,7 @@
 export default function About() {
   return (
     <>
-      <h1 className="font-serif text-[1.75rem] font-bold mb-8">소개</h1>
+      <h1 className="site-title mb-8">소개</h1>
       <div className="[&_p]:mb-5 [&_p]:text-fg-dim [&_p]:max-w-[55ch] [&_p]:leading-[1.75] [&_a]:text-fg [&_a]:decoration-rule [&_a]:underline-offset-[3px] [&_a]:underline hover:[&_a]:decoration-fg">
         <p>
           안녕하세요. 서울에서 프로덕트 디자이너로 일하는 엄지호입니다.
