@@ -1,6 +1,15 @@
 export const projects = [
   {
     date: "2026",
+    title: "SourDonut",
+    description: "이 사이트와 SZO, 크라이테리온월드가 함께 쓰는 디자인 시스템과 그 카탈로그",
+    tone: "blue",
+    image: "/sourdonut-preview.png",
+    imagePosition: "object-left-top",
+    href: "https://sd.umjo.me/",
+  },
+  {
+    date: "2026",
     title: "The Criterion Collection World",
     description: "크라이테리온 컬렉션 커버 1,344장을 AI로 분석해 색·사람·구도·타이포그래피 지도로 다시 펼친 인터랙티브 아카이브",
     tone: "blue",
