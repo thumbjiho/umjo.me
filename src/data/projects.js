@@ -60,11 +60,11 @@ export const projects = [
   },
   {
     date: "2026",
-    title: "대기패 계산기",
-    description: "마작 패를 입력해 완성까지 필요한 대기패를 계산하는 도구",
+    title: "마작 도구",
+    description: "리치 점봉판, 대기패 계산기, 나니키루를 한 곳에 모은 리치 마작 도구",
     tone: "orange",
     preview: "mahjong",
-    href: "https://ma.machete.club/",
+    href: "https://mj.umjo.me/",
   },
   {
     date: "2026",
