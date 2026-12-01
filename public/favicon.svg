@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="24" fill="#00F5A0" />
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 620">
+  <!-- 네 조각: 안쪽 모서리를 중심으로 한 원의 일부, 사이의 십자 틈은 바깥으로 갈수록 좁아진다. 어두운 탭에서는 흰색 -->
+  <style>path{fill:#000}@media (prefers-color-scheme:dark){path{fill:#fff}}</style>
+  <defs><path id="q" d="M240 240Q100 243 8 268A234 234 0 0 1 268 8Q243 100 240 240Z"/></defs>
+  <use xlink:href="#q"/>
+  <use xlink:href="#q" transform="rotate(90 310 310)"/>
+  <use xlink:href="#q" transform="rotate(180 310 310)"/>
+  <use xlink:href="#q" transform="rotate(270 310 310)"/>
 </svg>
