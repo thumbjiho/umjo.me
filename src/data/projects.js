@@ -1,6 +1,14 @@
 export const projects = [
   {
     date: "2026",
+    title: "Airchive",
+    description: "비행기 티켓을 만들어 시뮬레이터로 타고, 다 탄 티켓은 뜯어서 사진과 함께 보관하는 앱",
+    tone: "blue",
+    image: "/air-preview.png",
+    href: "https://air.umjo.me/",
+  },
+  {
+    date: "2026",
     title: "SourDonut",
     description: "이 사이트와 SZO, 크라이테리온월드가 함께 쓰는 디자인 시스템과 그 카탈로그",
     tone: "blue",
