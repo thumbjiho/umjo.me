@@ -13,7 +13,6 @@ export const projects = [
     description: "이 사이트와 SZO, 크라이테리온월드가 함께 쓰는 디자인 시스템과 그 카탈로그",
     tone: "blue",
     image: "/sourdonut-preview.png",
-    imagePosition: "object-left-top",
     href: "https://sd.umjo.me/",
   },
   {
@@ -38,7 +37,6 @@ export const projects = [
     description: "필름 포맷과 국내 IMAX관 스크린을 손으로 비교하는 화면비 수업용 3D 프린트 모델",
     tone: "orange",
     image: "/stl-preview.png",
-    imagePosition: "object-top",
     href: "https://imax.umjo.me/",
   },
   {
@@ -55,7 +53,6 @@ export const projects = [
     description: "다전제 경기의 승패 흐름을 시각적으로 탐색하는 인터랙티브 도구",
     tone: "green",
     image: "/bo5-preview.png",
-    imagePosition: "object-top",
     href: "https://bo5.umjo.me/",
   },
   {
@@ -71,7 +68,7 @@ export const projects = [
     title: "마작 도구",
     description: "리치 점봉판, 대기패 계산기, 나니키루를 한 곳에 모은 리치 마작 도구",
     tone: "orange",
-    preview: "mahjong",
+    image: "/mj-preview.png",
     href: "https://mj.umjo.me/",
   },
   {
@@ -87,7 +84,7 @@ export const projects = [
     title: "초성배틀",
     description: "체스 타이머와 챌린지를 활용하는 2인용 대면 초성 단어 게임",
     tone: "blue",
-    image: "/cs-preview.svg",
+    image: "/cs-preview.png",
     href: "https://cs.umjo.me/",
   },
 ];
