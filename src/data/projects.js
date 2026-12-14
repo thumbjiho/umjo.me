@@ -1,6 +1,22 @@
 export const projects = [
   {
     date: "2026",
+    title: "INSOM",
+    description: "공을 켜 두면 맥이 잠들지 않는 macOS 앱",
+    tone: "blue",
+    image: "/ins-preview.png",
+    href: "https://ins.umjo.me/",
+  },
+  {
+    date: "2026",
+    title: "Bird's Eye View",
+    description: "위에서 내려다본 도시를 로고로 만드는 다이얼",
+    tone: "blue",
+    image: "/bev-preview.png",
+    href: "https://bev.umjo.me/",
+  },
+  {
+    date: "2026",
     title: "Airchive",
     description: "비행기 티켓을 만들어 시뮬레이터로 타고, 다 탄 티켓은 뜯어서 사진과 함께 보관하는 앱",
     tone: "blue",
