@@ -1,3 +1,34 @@
+import { Link, useNavigate } from "react-router-dom";
+import { openProject, isPlainClick } from "../lib/projectTransition";
+import DitherImage from "./DitherImage";
+import { useTheme } from "../contexts/ThemeContext";
+
+// 썸네일: 검정 바탕에 밝은 잉크 한 색으로 4×4 베이어 디더링. 마우스를 올리면 그 지점부터
+// 색 없이 한 점씩 고르게 벗겨지며 원본이 드러난다. 무작위 지점 한 곳에서도 함께 퍼진다
+const INK_LIGHT = "#e6dfcc";
+const INK_DARK = "#0b0b0b";
+
+// 테마에 따라 잉크와 종이를 맞바꾼다. 다크 모드: 검정 종이에 밝은 잉크(밝기가 뒤집힌 음화),
+// 라이트 모드: 밝은 종이에 검정 잉크(원래 밝기 그대로).
+// 사람 사진처럼 음화가 어색한 이미지는 { invert: false } 로 테마와 상관없이 늘 밝은 종이에 찍는다
+export function useThumbDither({ invert = true } = {}) {
+  const { theme } = useTheme();
+  return theme === "light" || !invert
+    ? { ...THUMB_DITHER, ink: INK_DARK, paper: INK_LIGHT }
+    : { ...THUMB_DITHER, ink: INK_LIGHT, paper: INK_DARK };
+}
+
+const THUMB_DITHER = {
+  mode: "bayer4",
+  pixel: 2, // 망점 한 칸의 CSS 픽셀. 4×4 격자 무늬가 보이도록 조금 키웠다
+  reveal: "peel",
+  accent: null,
+  speedVar: 0.7, // 영역마다 퍼지는 속도 차이. 0이면 원형으로 고르게, 클수록 들쭉날쭉
+  grain: 0.2, // 벗겨지는 경계 띠의 폭. 클수록 넓게 흩어진다
+  peelMs: 700,
+  extraSeed: true,
+};
+
 const tones = {
   green: "bg-[#dff3e5] dark:bg-[#243a2b]",
   blue: "bg-[#e1ebf7] dark:bg-[#24313f]",
@@ -54,15 +85,12 @@ function MahjongPreview() {
   );
 }
 
-function ProjectPreview({ project }) {
+export function ProjectPreview({ project }) {
+  const dither = useThumbDither();
   if (project.image) {
     return (
       <div className="aspect-[16/10] overflow-hidden rounded-[var(--r-m)] border border-rule bg-black shadow-sm">
-        <img
-          src={project.image}
-          alt={`${project.title} 미리보기`}
-          className={`h-full w-full object-cover ${project.imagePosition || "object-center"}`}
-        />
+        <DitherImage src={project.image} alt={`${project.title} 미리보기`} {...dither} />
       </div>
     );
   }
@@ -74,54 +102,47 @@ function ProjectPreview({ project }) {
   return <PlaceholderPreview tone={project.tone} />;
 }
 
-// 아웃링크 화살표: Lucide arrow-up-right(24 격자의 7–17, viewBox 5–19)를 글자의 절반 남짓 크기로,
-// 대문자 높이 가운데에 맞춘다. 끝과 이음은 둥글게, 선은 약 1px (ccw.umjo.me 와 같은 모양)
-function OutArrow() {
-  return (
-    <svg
-      viewBox="5 5 14 14"
-      aria-hidden="true"
-      className="ml-[0.3em] inline-block h-[0.62em] w-[0.62em] align-[0.05em] text-fg-dim opacity-70 transition-opacity group-hover:opacity-100"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M7 17 17 7M7 7h10v10" />
-    </svg>
-  );
-}
+// 열 수별 격자. 4열은 태블릿에서 3열, 휴대폰에서 2열로 줄어든다
+const GRID = {
+  2: "grid-cols-2 gap-x-5 gap-y-8 max-sm:grid-cols-1",
+  4: "grid-cols-4 gap-x-4 gap-y-7 max-lg:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-x-3",
+};
 
-export default function ProjectGrid({ projects }) {
+export default function ProjectGrid({ projects, columns = 2 }) {
+  const dense = columns === 4;
+  const navigate = useNavigate();
   return (
-    <div className="grid grid-cols-2 gap-x-5 gap-y-8 max-sm:grid-cols-1">
+    <div className={`grid ${GRID[columns] || GRID[2]}`}>
       {projects.map((project) => (
-        <a
-          key={project.title}
-          href={project.href || undefined}
-          target={project.href ? "_blank" : undefined}
-          rel={project.href ? "noopener noreferrer" : undefined}
-          className={`group block no-underline ${project.href ? "cursor-pointer" : "cursor-default"}`}
+        // 카드는 바깥 사이트가 아니라 상세 페이지로 간다. 바깥 링크들은 상세 페이지에 모은다
+        <Link
+          key={project.slug}
+          to={`/projects/${project.slug}`}
+          data-project={project.slug}
+          onClick={(e) => {
+            if (!isPlainClick(e)) return;
+            e.preventDefault();
+            openProject(navigate, `/projects/${project.slug}`, e.currentTarget);
+          }}
+          className="group block cursor-pointer no-underline"
         >
-          <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
+          <div data-vt="media" className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
             <ProjectPreview project={project} />
           </div>
           <div className="mt-3">
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-[0.95rem] font-medium text-fg">
+              <h3 data-vt="title" className="text-[0.95rem] font-medium text-fg">
                 {project.title}
-                {project.href && <OutArrow />}
               </h3>
               <span className="shrink-0 text-[0.78rem] text-fg-dim tabular-nums">
                 {project.date}
               </span>
             </div>
-            <p className="mt-1 text-[0.85rem] leading-relaxed text-fg-dim">
+            <p className={`mt-1 leading-relaxed text-fg-dim ${dense ? "line-clamp-2 text-[0.8rem]" : "text-[0.85rem]"}`}>
               {project.description}
             </p>
           </div>
-        </a>
+        </Link>
       ))}
     </div>
   );

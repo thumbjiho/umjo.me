@@ -5,7 +5,16 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const html = readFileSync("dist/index.html", "utf8");
 const routes = [...readFileSync("src/App.jsx", "utf8").matchAll(/path="([^"]+)"/g)]
   .map((m) => m[1])
-  .filter((p) => p !== "/");
+  .filter((p) => p !== "/" && !p.includes(":"));
+
+// /projects/:slug 같은 동적 라우트는 데이터의 slug 마다 펼친다
+for (const m of readFileSync("src/data/projects.js", "utf8").matchAll(/slug: "([^"]+)"/g)) {
+  routes.push(`/projects/${m[1]}`);
+}
+// /writing/:slug — 본문을 데이터로 가진 예시 글들
+for (const m of readFileSync("src/data/samplePosts.js", "utf8").matchAll(/slug: "([^"]+)"/g)) {
+  routes.push(`/writing/${m[1]}`);
+}
 
 for (const route of routes) {
   mkdirSync(`dist${route}`, { recursive: true });
